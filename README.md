@@ -1,0 +1,65 @@
+# Local PII redaction for Cadrian Recall
+
+Recall can see the same private detail three ways. A screenshot shows the pixels, optical character recognition (OCR) reads the words, and an accessibility trace identifies the control. This independent prototype uses all three to hide sensitive information on the device before a person reviews the result.
+
+**Windows CPU prototype · Supervised use only.** No uploader is included. A masked screen can still leak private information. The real Recall application has not been integrated.
+
+[Read the four-page evaluation (PDF)](docs/Evaluation.pdf) ? [Run the demo](docs/RUN.md) ? [Check the results](docs/RESULTS.md)
+
+## Why the field matters
+
+In this fictional example, **mulberry** is a customer reference. OCR reads it correctly, but the text and image detectors alone leave it visible. When the host marks the field private, the same run covers its box and removes the value from both text streams.
+
+| OCR and vision | With accessibility and a field rule |
+|---|---|
+| ![The reference mulberry remains visible](docs/images/ocr.png) | ![The reference and protected control are covered](docs/images/combined.png) |
+
+The Windows test reads the bounds and protected state of its own offscreen controls. The customer-reference rule is supplied by the demo app. The [original form](docs/images/form.png) and [recorded walkthrough](release/Recall-call.html) contain fictional content. Download the HTML and open it locally to view the recording.
+
+## Check the project in two minutes
+
+Download the repository ZIP and extract it, or clone it. In that folder, run the following with Python 3.13. On Windows, use `py -3.13` in place of `python` if needed.
+
+```console
+python review.py
+```
+
+No package installation, model download, GPU or login is needed. The script checks 532 PNG files, independently recalculates coverage from both sets of recorded masks, then runs the compact text rules on [a fictional note](samples/traces/sample.txt). It should end with **Checks passed**. This path does not repeat neural inference.
+
+For live screenshot inference, see [Windows setup and tests](docs/RUN.md). The trained weights and wheels are supplied separately in **Recall-Windows-trial.zip**. The compact trial runs offline. The full text profile adds Presidio and GLiNER and requires more memory.
+
+## What happened on 500 screenshots?
+
+The same 450 sensitive and 50 clean synthetic screens were scored on Windows CPU without accessibility hints. The test split was excluded from training and inspected during development. It measures regression performance on these layouts.
+
+| Measure | Full | Compact |
+|---|---:|---:|
+| Sensitive screens with every marked rectangle covered | **362/450 (80.4%)** | **283/450 (62.9%)** |
+| Screens with at least one entirely untouched field | 67/450 | 148/450 |
+| Individual rectangles fully covered | 4,066/4,175 | 3,910/4,175 |
+| Clean screens with an unwanted mask | 22/50 | 22/50 |
+| All changed text pixels hidden on paired positive screens | 18/22 | 15/22 |
+| Warm median per frame | 893 ms | 574 ms |
+| Peak Python memory in a separate 26-case test | 1,560 MiB | 215 MiB |
+
+The timing runs overlapped on one PC. Peak memory excludes the OCR process. [Read the results and limitations](docs/RESULTS.md) or inspect the [full](results/full/summary.json) and [compact](results/compact/summary.json) metrics directly.
+
+### A failure worth seeing
+
+![A visible first-row team room in the masked table](docs/images/miss.png)
+
+The first team room remains readable even though other values are covered. The GUI lets a reviewer draw a mask over it. A nonzero mask count cannot authorise a transfer. The [host interface](src/recall.py) always denies automatic upload and offers an explicit callback for local review.
+
+## Follow the implementation
+
+| Question | Start here |
+|---|---|
+| How does Recall supply a frame or plain text? | [Integration contract](docs/INTEGRATION.md) and [host code](src/recall.py) |
+| How are text and pixels linked? | [Text detectors](src/detect.py) and [mask fusion](src/redact.py) |
+| How can a person correct a miss? | [Local runner](src/run_local.py) and [review window](src/review_ui.py) |
+| Where did the image model come from? | [Data, training and export](docs/MODEL.md) |
+| How were the numbers calculated? | [Evaluator](src/evaluate.py), [pixel scorer](src/score.py) and [independent recount](review.py) |
+| What was verified locally? | [Verification report](docs/VERIFICATION.md) |
+| What can be redistributed? | [Model provenance and dependency notices](docs/NOTICES.md) |
+
+The next useful test is a consented, on-device comparison of the same workflow with and without Recall's own field metadata. Count text leaks, image leaks and unwanted masks separately. Mac execution, real-world performance and commercial distribution remain open.

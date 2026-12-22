@@ -1,0 +1,10 @@
+{
+  "index_sha256": "d74dabe6b719772cd843ec11dc1c81da3135a92c34c03a355299bcd5c270d3ee",
+  "model": "nano3",
+  "strict": false,
+  "compact": false,
+  "init_s": 16.491053999998257,
+  "frames": 500,
+  "traces_enabled": false,
+  "threshold": 0.75
+}
