@@ -1,0 +1,53 @@
+﻿body{font-size:15px}
+main{height:calc(var(--height) - 40px)}
+.bar,.tabs,.brand,.status,.heading{display:flex;align-items:center;justify-content:space-between;padding:0 20px;min-height:40px;font-size:14px}
+.bar,.tabs{background:var(--paper);border-bottom:1px solid var(--line)}
+.tabs{background:var(--page);font-size:13px}
+.brand{background:#22464a;color:white;height:50px}
+.brand b{font-size:18px}
+aside{min-width:172px;max-width:208px;gap:3px;line-height:1.9;font-size:14px}
+aside strong{margin:0 10px 16px;font-size:16px}
+aside div{padding:5px 10px}
+.panel{width:236px;flex:none;background:var(--paper);padding:23px;border-left:1px solid var(--line)}
+.panel p{margin:21px 0}
+.status{position:absolute;bottom:0;width:100%;min-height:27px;background:#225a92;color:white;font-size:13px}
+.form .wrap{max-width:1060px;margin:auto}.form .brand{background:#293e70}
+.split{display:grid;grid-template-columns:1fr 238px;gap:22px}
+.form .panel{border:1px solid var(--line);border-radius:10px;align-self:start}
+.form .panel p{margin:13px 0}.form .field,.settings .field{background:var(--page)}
+.settings{--page:#f0f3fa}.settings.dark{--page:#151722}.settings aside{width:235px;max-width:none;background:var(--page)}
+.settings section{padding:44px 8%;background:var(--paper)}.settings .box{max-width:860px;margin:18px 0}.settings .bar{max-width:860px;padding:10px 0}
+.chat .brand{background:#381935;height:43px}.chat aside{background:#4a2449;color:#fff;min-width:210px;padding-left:22px}
+.chat aside small{color:#e8c1e0}.chat .bubble{background:transparent;margin:0;padding:12px 20px 12px 64px;width:100%;border:0;position:relative}
+.chat .bubble:before{position:absolute;content:"◉";color:#fff;background:#247d73;left:14px;top:12px;padding:5px 11px;border-radius:8px}
+.chat .bubble:nth-of-type(3):before{background:#b25839}.chat .bubble b{margin-right:4px}
+.chat section{background:var(--paper);padding:0 18px}.chat .bar{height:56px}.chat center{color:var(--muted);font-size:13px;margin-top:16px}
+.chat .field{height:74px;margin:24px 0 8px;padding:12px}.chat canvas{border-radius:7px}
+.email .brand{background:#1c5794}.email section{padding:0 18px}
+.email aside{background:var(--page)}.email aside strong{padding:10px;background:#225a92;color:white;border-radius:6px}
+.inbox{width:268px;background:var(--paper);border-right:1px solid var(--line)}
+.inbox h2,.inbox article{padding:15px 20px;border-bottom:1px solid var(--line);margin:0}
+.inbox article:first-of-type{background:var(--tint);border-left:4px solid #438adf}
+.email .box{margin-top:15px}.email h2{margin-top:10px}.email hr{margin:20px 0;border:0;border-bottom:1px solid var(--line)}
+.ticket .bar{min-height:56px}.ticket #popup{box-shadow:0 14px 36px #0006}.ticket section{padding:22px}
+.ticket .panel{width:255px}.ticket h1{margin-bottom:12px}
+.crm .brand{background:#174452}.crm aside{background:#153341;color:#effaff}
+.crm .bar{border:1px solid var(--line)}.crm .stage{color:#238869;font-weight:bold}.crm.dark .stage{color:#77ddb9}
+.crm td,.crm th{padding:10px 9px;font-size:14px;border-left:none;border-right:none}
+.crm .heading{padding:0}.crm tr:nth-child(4){background:var(--tint)}
+.sheet .brand{background:#146344}.sheet table{font:14px Arial;background:var(--paper)}
+.sheet td,.sheet th{padding:4px 9px;border:1px solid var(--line)}
+.sheet td:first-child{width:42px;text-align:center}.sheet tr:first-child td{text-align:center;background:var(--page)}
+.sheet th{background:#247357;color:white}.sheet tr:nth-child(3) td:nth-child(2){outline:2px solid #2cac72;outline-offset:-2px}
+.sheet .status{background:var(--paper);color:var(--ink);height:38px;border-top:1px solid var(--line)}
+.sheet .bar{min-height:34px}
+.document .paper{font-family:Georgia,serif;box-shadow:0 1px 5px #0002;max-width:730px}
+.document aside{background:var(--page);border:0}.document .bar:first-child{height:58px}
+.ruler{background:repeating-linear-gradient(90deg,var(--muted) 0 1px,transparent 1px 11px);height:6px;margin:0 auto 16px;max-width:730px}
+.terminal section{padding:20px;background:#0c1119}.terminal .status{background:#222937;color:#b6c7de}
+.dots{color:#ef776a}.dots i{color:#f3bd49}.dots b{color:#39b785}
+.code .icons{font-size:24px;line-height:2.2;background:#232735;padding:6px 14px;color:#b4bed6}
+.code section{padding:0;position:relative}.code section>pre,.code section>p{padding-left:25px}
+.code aside{background:#191f2b;min-width:230px}.code .console{position:absolute;width:100%;bottom:27px;padding:15px 22px;border-top:1px solid var(--line);font-size:12px;color:#b2bfd3}
+.console pre{margin-top:14px;font-size:14px}.code section:after{content:'';position:absolute;right:14px;top:60px;width:7%;height:102px;background:repeating-linear-gradient(0deg,#4f6177 0 2px,transparent 2px 6px);opacity:.45}
+

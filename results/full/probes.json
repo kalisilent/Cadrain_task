@@ -1,0 +1,237 @@
+{
+  "rows": [
+    {
+      "case": "email",
+      "plain_full": true,
+      "plain_changed": true,
+      "pixel_full": true,
+      "native_exact_survivor": false,
+      "any_masks": true,
+      "tagged_ok": true
+    },
+    {
+      "case": "name",
+      "plain_full": true,
+      "plain_changed": true,
+      "pixel_full": true,
+      "native_exact_survivor": false,
+      "any_masks": true,
+      "tagged_ok": true
+    },
+    {
+      "case": "india_phone",
+      "plain_full": true,
+      "plain_changed": true,
+      "pixel_full": true,
+      "native_exact_survivor": false,
+      "any_masks": true,
+      "tagged_ok": true
+    },
+    {
+      "case": "us_phone",
+      "plain_full": true,
+      "plain_changed": true,
+      "pixel_full": true,
+      "native_exact_survivor": false,
+      "any_masks": true,
+      "tagged_ok": true
+    },
+    {
+      "case": "pan",
+      "plain_full": true,
+      "plain_changed": true,
+      "pixel_full": true,
+      "native_exact_survivor": false,
+      "any_masks": true,
+      "tagged_ok": true
+    },
+    {
+      "case": "card",
+      "plain_full": true,
+      "plain_changed": true,
+      "pixel_full": true,
+      "native_exact_survivor": false,
+      "any_masks": true,
+      "tagged_ok": true
+    },
+    {
+      "case": "dob",
+      "plain_full": true,
+      "plain_changed": true,
+      "pixel_full": true,
+      "native_exact_survivor": false,
+      "any_masks": true,
+      "tagged_ok": true
+    },
+    {
+      "case": "password",
+      "plain_full": true,
+      "plain_changed": true,
+      "pixel_full": true,
+      "native_exact_survivor": false,
+      "any_masks": true,
+      "tagged_ok": true
+    },
+    {
+      "case": "token",
+      "plain_full": true,
+      "plain_changed": true,
+      "pixel_full": true,
+      "native_exact_survivor": false,
+      "any_masks": true,
+      "tagged_ok": true
+    },
+    {
+      "case": "channel",
+      "plain_full": true,
+      "plain_changed": true,
+      "pixel_full": true,
+      "native_exact_survivor": false,
+      "any_masks": true,
+      "tagged_ok": true
+    },
+    {
+      "case": "repo",
+      "plain_full": true,
+      "plain_changed": true,
+      "pixel_full": true,
+      "native_exact_survivor": false,
+      "any_masks": true,
+      "tagged_ok": true
+    },
+    {
+      "case": "url",
+      "plain_full": true,
+      "plain_changed": true,
+      "pixel_full": true,
+      "native_exact_survivor": false,
+      "any_masks": true,
+      "tagged_ok": true
+    },
+    {
+      "case": "address",
+      "plain_full": true,
+      "plain_changed": true,
+      "pixel_full": true,
+      "native_exact_survivor": false,
+      "any_masks": true,
+      "tagged_ok": true
+    },
+    {
+      "case": "id",
+      "plain_full": true,
+      "plain_changed": true,
+      "pixel_full": true,
+      "native_exact_survivor": false,
+      "any_masks": true,
+      "tagged_ok": true
+    },
+    {
+      "case": "company",
+      "plain_full": true,
+      "plain_changed": true,
+      "pixel_full": true,
+      "native_exact_survivor": false,
+      "any_masks": true,
+      "tagged_ok": true
+    },
+    {
+      "case": "handle",
+      "plain_full": true,
+      "plain_changed": true,
+      "pixel_full": true,
+      "native_exact_survivor": false,
+      "any_masks": true,
+      "tagged_ok": true
+    },
+    {
+      "case": "explore_otp",
+      "plain_full": true,
+      "plain_changed": true,
+      "pixel_full": true,
+      "native_exact_survivor": false,
+      "any_masks": true,
+      "tagged_ok": true
+    },
+    {
+      "case": "explore_uk_phone",
+      "plain_full": true,
+      "plain_changed": true,
+      "pixel_full": true,
+      "native_exact_survivor": false,
+      "any_masks": true,
+      "tagged_ok": true
+    },
+    {
+      "case": "explore_upi",
+      "plain_full": true,
+      "plain_changed": true,
+      "pixel_full": true,
+      "native_exact_survivor": false,
+      "any_masks": true,
+      "tagged_ok": true
+    },
+    {
+      "case": "explore_account",
+      "plain_full": true,
+      "plain_changed": true,
+      "pixel_full": true,
+      "native_exact_survivor": false,
+      "any_masks": true,
+      "tagged_ok": true
+    },
+    {
+      "case": "clean_build",
+      "plain_full": false,
+      "plain_changed": false,
+      "pixel_full": false,
+      "native_exact_survivor": true,
+      "any_masks": false
+    },
+    {
+      "case": "clean_status",
+      "plain_full": false,
+      "plain_changed": false,
+      "pixel_full": false,
+      "native_exact_survivor": true,
+      "any_masks": false
+    },
+    {
+      "case": "clean_timer",
+      "plain_full": false,
+      "plain_changed": false,
+      "pixel_full": false,
+      "native_exact_survivor": true,
+      "any_masks": false
+    },
+    {
+      "case": "clean_progress",
+      "plain_full": false,
+      "plain_changed": false,
+      "pixel_full": false,
+      "native_exact_survivor": true,
+      "any_masks": false
+    },
+    {
+      "case": "clean_menu",
+      "plain_full": false,
+      "plain_changed": false,
+      "pixel_full": false,
+      "native_exact_survivor": true,
+      "any_masks": true
+    },
+    {
+      "case": "clean_queue",
+      "plain_full": false,
+      "plain_changed": false,
+      "pixel_full": false,
+      "native_exact_survivor": true,
+      "any_masks": false
+    }
+  ],
+  "init_seconds": 17.47,
+  "peak_python_MiB": 1559.6,
+  "python_network_attempts": {},
+  "mirrored_value_survives": false,
+  "inverted_box_accepted": false
+}

@@ -1,0 +1,62 @@
+{
+  "train": {
+    "images": 3000,
+    "boxes": 27208,
+    "clean": 300,
+    "counts": {
+      "person": 4160,
+      "email": 2660,
+      "channel": 1991,
+      "handle": 1705,
+      "phone": 2588,
+      "id": 2435,
+      "repo": 1991,
+      "url": 1991,
+      "secret": 1841,
+      "date": 1832,
+      "company": 1932,
+      "address": 2082
+    },
+    "pixel_checks": 49
+  },
+  "valid": {
+    "images": 500,
+    "boxes": 4360,
+    "clean": 50,
+    "counts": {
+      "person": 568,
+      "email": 343,
+      "channel": 298,
+      "handle": 357,
+      "phone": 273,
+      "id": 460,
+      "company": 442,
+      "repo": 298,
+      "url": 323,
+      "secret": 298,
+      "date": 292,
+      "address": 408
+    },
+    "pixel_checks": 24
+  },
+  "test": {
+    "images": 500,
+    "boxes": 4175,
+    "clean": 50,
+    "counts": {
+      "email": 275,
+      "person": 200,
+      "address": 425,
+      "phone": 250,
+      "channel": 350,
+      "handle": 450,
+      "company": 425,
+      "id": 325,
+      "secret": 350,
+      "repo": 350,
+      "url": 350,
+      "date": 425
+    },
+    "pixel_checks": 24
+  }
+}

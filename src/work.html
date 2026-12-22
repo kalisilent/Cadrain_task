@@ -1,0 +1,89 @@
+<!doctype html><meta charset="utf-8">
+<style>
+html{overflow:hidden}*{box-sizing:border-box}
+body{margin:0;--paper:#fff;--page:#f3f5f9;--ink:#202c42;--muted:#63708a;--line:#dfe4ed;--accent:#4057c7;--tint:#eef0ff;background:var(--page);color:var(--ink);font:15px/1.52 var(--font);overflow:hidden}
+body.dark{--paper:#202536;--page:#161a27;--ink:#eef1fa;--muted:#acb5ce;--line:#383e55;--accent:#a4b3ff;--tint:#333b59}
+header,aside,main,footer{display:flex;align-items:center}
+header{height:56px;padding:0 24px;gap:28px;color:white;background:#202641}
+header b{font-size:19px}header span{margin:auto;padding:5px 18px;background:#ffffff18;width:37%;border-radius:6px;color:#d4d9e9}
+main{align-items:stretch;height:calc(var(--height) - 56px)}
+aside{flex-direction:column;align-items:stretch;min-width:190px;padding:24px 14px;background:var(--paper);border-right:1px solid var(--line)}
+aside div{padding:10px;border-radius:6px}aside div:first-of-type{background:var(--tint);color:var(--accent);font-weight:bold}
+aside small{margin:8px 10px 18px;letter-spacing:1px}
+section{flex:1;min-width:0;padding:26px 36px}
+h1{font-size:26px;letter-spacing:-.5px;margin:4px 0 18px}h2{font-size:18px;margin:0 0 15px}
+small,em{color:var(--muted);font-style:normal}small{font-size:13px}
+.box,.bubble{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px 25px;margin-bottom:16px}
+.bubble{padding:14px 20px;width:80%}.bubble:nth-child(even){background:var(--tint);margin-left:14%}
+button{background:#465bce;border:0;border-radius:6px;color:white;padding:10px 19px;font:600 14px var(--font)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 22px}
+.field{border:1px solid var(--line);border-radius:5px;padding:8px 11px;height:42px;margin-top:4px;overflow:hidden}
+footer{justify-content:space-between;margin-top:22px}
+table{width:100%;border-collapse:collapse;text-align:left;background:var(--paper)}
+th,td{padding:12px 14px;border:1px solid var(--line);white-space:nowrap}
+th{background:var(--tint);color:var(--accent);font-size:14px}
+pre{font:16px/1.85 Consolas,monospace;margin:0;white-space:pre-wrap}
+pre b{color:#56cfae}pre i{color:#ecbb78;font-style:normal}
+.sheet section{padding:16px}.sheet td{padding:7px 10px}.sheet td:first-child{background:var(--page);color:var(--muted)}
+.terminal section,.code section{background:#101520;color:#e3e9f4}
+.paper{max-width:760px;margin:auto;padding:45px 68px;background:var(--paper);min-height:650px;line-height:1.8}
+[data-p]{white-space:nowrap}
+.clip{display:inline-block;overflow:hidden;white-space:nowrap;width:135px;vertical-align:bottom}
+.faint{opacity:.58}
+#popup{position:absolute;z-index:4;width:310px;height:156px;background:var(--paper);border:1px solid var(--line);padding:18px;box-shadow:0 8px 26px #0002}
+canvas{display:block;margin:12px 0;border:1px solid var(--line)}
+</style>
+<link rel="stylesheet" href="../src/layouts.css">
+<body class="THEME APP" style="--font:FONT;zoom:ZOOM;--height:HEIGHT;width:WIDTH">
+CONTENT
+<script>
+const boxes=[],fields=[];
+const rect=(r)=>[r.left,r.top,r.right,r.bottom];
+const viewport=[0,0,innerWidth,innerHeight];
+function intersect(a,b){
+ const c=[Math.max(a[0],b[0]),Math.max(a[1],b[1]),Math.min(a[2],b[2]),Math.min(a[3],b[3])];
+ return c[0]<c[2] && c[1]<c[3]?c:null;
+}
+let cover=null;
+const popup=document.querySelector('#popup');
+if(popup){
+ const anchor=document.querySelector('#anchor').getBoundingClientRect();
+ const z=document.body.getBoundingClientRect().width/document.body.offsetWidth;
+ popup.style.left=(anchor.left+anchor.width*.58)/z+'px';
+ popup.style.top=(anchor.top-32)/z+'px';
+ cover=rect(popup.getBoundingClientRect());
+}
+function record(kind,raw,clip,source){
+ let b=intersect(raw,clip);
+ if(!b)return;
+ let pieces=[b];
+ if(cover && intersect(b,cover)){
+   const [x,y,X,Y]=b,[l,t,r,d]=intersect(b,cover);
+   pieces=[[x,y,X,t],[x,d,X,Y],[x,t,l,d],[r,t,X,d]];
+ }
+ for(let [x,y,X,Y] of pieces){
+   if(X<=x||Y<=y)continue;
+   const l=Math.max(0,Math.floor(x)),t=Math.max(0,Math.floor(y));
+   boxes.push([kind,l,t,Math.min(innerWidth,Math.ceil(X))-l,Math.min(innerHeight,Math.ceil(Y))-t,source]);
+ }
+}
+for(const e of document.querySelectorAll('.field'))fields.push(rect(e.getBoundingClientRect()));
+for(const e of document.querySelectorAll('[data-p]')){
+ let clip=viewport;
+ for(let p=e.parentElement;p&&clip;p=p.parentElement)
+   if(getComputedStyle(p).overflowX==='hidden' && p!==document.body)clip=intersect(clip,rect(p.getBoundingClientRect()));
+ if(!clip)continue;
+ const range=document.createRange();range.selectNodeContents(e);
+ for(const r of range.getClientRects()) record(e.dataset.p,[r.left-1,r.top-1,r.right+1,r.bottom+1],clip,'text');
+}
+for(const c of document.querySelectorAll('canvas')){
+ const ctx=c.getContext('2d'),v=c.dataset.value;
+ ctx.fillStyle='#e5edf9';ctx.fillRect(0,0,c.width,c.height);
+ ctx.fillStyle='#354c77';ctx.font='15px Arial';ctx.fillText('Forwarded contact',18,25);
+ ctx.fillStyle='#14223a';ctx.font='bold 18px Arial';ctx.fillText(v,18,57);
+ const m=ctx.measureText(v),r=c.getBoundingClientRect(),z=r.width/c.offsetWidth;
+ const x=r.left+z*(c.clientLeft+18),y=r.top+z*(c.clientTop+57);
+ record('email',[x-2,y-z*m.actualBoundingBoxAscent-2,x+z*m.width+2,y+z*m.actualBoundingBoxDescent+2],viewport,'canvas');
+}
+document.title=JSON.stringify({boxes,fields});
+</script>

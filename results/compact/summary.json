@@ -1,0 +1,345 @@
+{
+  "frames": 500,
+  "withheld": 0,
+  "positive_withheld": 0,
+  "iou30_zero_leak": {
+    "count": 297,
+    "total": 450,
+    "percent": 66.0
+  },
+  "full_zero_leak": {
+    "count": 283,
+    "total": 450,
+    "percent": 62.8889
+  },
+  "full_regions": {
+    "count": 3910,
+    "total": 4175,
+    "percent": 93.6527
+  },
+  "untouched_regions": {
+    "count": 219,
+    "total": 4175,
+    "percent": 5.2455
+  },
+  "screens_with_untouched": {
+    "count": 148,
+    "total": 450,
+    "percent": 32.8889
+  },
+  "matched_regions": {
+    "count": 3934,
+    "total": 4175,
+    "percent": 94.2275
+  },
+  "oversmash_clean": {
+    "count": 22,
+    "total": 50,
+    "percent": 44.0
+  },
+  "oversmash_pixels": {
+    "count": 10140279,
+    "total": 574792612,
+    "percent": 1.7642
+  },
+  "visible_target_pixels": {
+    "count": 468147,
+    "total": 10163804,
+    "percent": 4.606
+  },
+  "reference_zero_leak": {
+    "count": 15,
+    "total": 22,
+    "percent": 68.1818
+  },
+  "reference_visible": {
+    "count": 3829,
+    "total": 119522,
+    "percent": 3.2036
+  },
+  "first_ms": 1378.467,
+  "warm_ms": {
+    "n": 499,
+    "p50": 574.44,
+    "p95": 774.4,
+    "p99": 907.86
+  },
+  "warm_input_ms": {
+    "n": 499,
+    "p50": 213.03,
+    "p95": 298.44,
+    "p99": 368.26
+  },
+  "warm_fusion_ms": {
+    "n": 499,
+    "p50": 369.73,
+    "p95": 488.71,
+    "p99": 646.5
+  },
+  "classes": {
+    "address": {
+      "full": {
+        "count": 419,
+        "total": 425,
+        "percent": 98.5882
+      },
+      "matched": {
+        "count": 420,
+        "total": 425,
+        "percent": 98.8235
+      },
+      "full_screens": {
+        "count": 169,
+        "total": 175,
+        "percent": 96.5714
+      },
+      "untouched": {
+        "count": 5,
+        "total": 425,
+        "percent": 1.1765
+      }
+    },
+    "channel": {
+      "full": {
+        "count": 315,
+        "total": 350,
+        "percent": 90.0
+      },
+      "matched": {
+        "count": 316,
+        "total": 350,
+        "percent": 90.2857
+      },
+      "full_screens": {
+        "count": 119,
+        "total": 150,
+        "percent": 79.3333
+      },
+      "untouched": {
+        "count": 34,
+        "total": 350,
+        "percent": 9.7143
+      }
+    },
+    "company": {
+      "full": {
+        "count": 405,
+        "total": 425,
+        "percent": 95.2941
+      },
+      "matched": {
+        "count": 407,
+        "total": 425,
+        "percent": 95.7647
+      },
+      "full_screens": {
+        "count": 158,
+        "total": 175,
+        "percent": 90.2857
+      },
+      "untouched": {
+        "count": 18,
+        "total": 425,
+        "percent": 4.2353
+      }
+    },
+    "date": {
+      "full": {
+        "count": 422,
+        "total": 425,
+        "percent": 99.2941
+      },
+      "matched": {
+        "count": 423,
+        "total": 425,
+        "percent": 99.5294
+      },
+      "full_screens": {
+        "count": 172,
+        "total": 175,
+        "percent": 98.2857
+      },
+      "untouched": {
+        "count": 2,
+        "total": 425,
+        "percent": 0.4706
+      }
+    },
+    "email": {
+      "full": {
+        "count": 275,
+        "total": 275,
+        "percent": 100.0
+      },
+      "matched": {
+        "count": 275,
+        "total": 275,
+        "percent": 100.0
+      },
+      "full_screens": {
+        "count": 100,
+        "total": 100,
+        "percent": 100.0
+      },
+      "untouched": {
+        "count": 0,
+        "total": 275,
+        "percent": 0.0
+      }
+    },
+    "handle": {
+      "full": {
+        "count": 437,
+        "total": 450,
+        "percent": 97.1111
+      },
+      "matched": {
+        "count": 437,
+        "total": 450,
+        "percent": 97.1111
+      },
+      "full_screens": {
+        "count": 164,
+        "total": 175,
+        "percent": 93.7143
+      },
+      "untouched": {
+        "count": 13,
+        "total": 450,
+        "percent": 2.8889
+      }
+    },
+    "id": {
+      "full": {
+        "count": 318,
+        "total": 325,
+        "percent": 97.8462
+      },
+      "matched": {
+        "count": 321,
+        "total": 325,
+        "percent": 98.7692
+      },
+      "full_screens": {
+        "count": 119,
+        "total": 125,
+        "percent": 95.2
+      },
+      "untouched": {
+        "count": 4,
+        "total": 325,
+        "percent": 1.2308
+      }
+    },
+    "person": {
+      "full": {
+        "count": 67,
+        "total": 200,
+        "percent": 33.5
+      },
+      "matched": {
+        "count": 67,
+        "total": 200,
+        "percent": 33.5
+      },
+      "full_screens": {
+        "count": 9,
+        "total": 75,
+        "percent": 12.0
+      },
+      "untouched": {
+        "count": 111,
+        "total": 200,
+        "percent": 55.5
+      }
+    },
+    "phone": {
+      "full": {
+        "count": 247,
+        "total": 250,
+        "percent": 98.8
+      },
+      "matched": {
+        "count": 250,
+        "total": 250,
+        "percent": 100.0
+      },
+      "full_screens": {
+        "count": 98,
+        "total": 100,
+        "percent": 98.0
+      },
+      "untouched": {
+        "count": 0,
+        "total": 250,
+        "percent": 0.0
+      }
+    },
+    "repo": {
+      "full": {
+        "count": 335,
+        "total": 350,
+        "percent": 95.7143
+      },
+      "matched": {
+        "count": 337,
+        "total": 350,
+        "percent": 96.2857
+      },
+      "full_screens": {
+        "count": 135,
+        "total": 150,
+        "percent": 90.0
+      },
+      "untouched": {
+        "count": 13,
+        "total": 350,
+        "percent": 3.7143
+      }
+    },
+    "secret": {
+      "full": {
+        "count": 331,
+        "total": 350,
+        "percent": 94.5714
+      },
+      "matched": {
+        "count": 338,
+        "total": 350,
+        "percent": 96.5714
+      },
+      "full_screens": {
+        "count": 134,
+        "total": 150,
+        "percent": 89.3333
+      },
+      "untouched": {
+        "count": 12,
+        "total": 350,
+        "percent": 3.4286
+      }
+    },
+    "url": {
+      "full": {
+        "count": 339,
+        "total": 350,
+        "percent": 96.8571
+      },
+      "matched": {
+        "count": 343,
+        "total": 350,
+        "percent": 98.0
+      },
+      "full_screens": {
+        "count": 141,
+        "total": 150,
+        "percent": 94.0
+      },
+      "untouched": {
+        "count": 7,
+        "total": 350,
+        "percent": 2.0
+      }
+    }
+  }
+}

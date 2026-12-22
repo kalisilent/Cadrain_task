@@ -1,0 +1,70 @@
+{
+  "architecture": "nano",
+  "train_count": 3000,
+  "epoch": 8,
+  "labels": [
+    "person",
+    "email",
+    "phone",
+    "id",
+    "secret",
+    "handle",
+    "company",
+    "address",
+    "date",
+    "url",
+    "repo",
+    "channel"
+  ],
+  "input_size": 384,
+  "mean": [
+    0.48500001430511475,
+    0.4560000002384186,
+    0.4059999883174896
+  ],
+  "std": [
+    0.2290000021457672,
+    0.2240000069141388,
+    0.22499999403953552
+  ],
+  "box_format": "normalized cxcywh",
+  "activation": "sigmoid over label channels only",
+  "bytes": 107663555,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "provider": [
+    "CPUExecutionProvider"
+  ],
+  "available": [
+    "AzureExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "threads": 3,
+  "model_only_ms": [
+    295.02369998954237,
+    352.259099992807,
+    314.1066999960458,
+    445.0104999996256,
+    376.3295999960974,
+    363.18739999842364,
+    332.01779999944847,
+    409.31209998962004,
+    314.87879999622237,
+    386.8283999909181
+  ],
+  "p50_ms": 357.72324999561533,
+  "p95_ms": 428.94621999512304,
+  "max_abs_differences_boxes_logits": [
+    [
+      2.181529998779297e-05,
+      0.0005292892456054688
+    ],
+    [
+      5.37186861038208e-06,
+      8.487701416015625e-05
+    ],
+    [
+      4.217028617858887e-06,
+      0.0001049041748046875
+    ]
+  ]
+}

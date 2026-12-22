@@ -1,0 +1,98 @@
+[
+  {
+    "moved": 0,
+    "max_box": 2.181529998779297e-05,
+    "max_score": 2.4437904357910156e-06,
+    "accepted": 18,
+    "max_accepted": 2.4437904357910156e-06,
+    "count_change": 0
+  },
+  {
+    "moved": 0,
+    "max_box": 5.37186861038208e-06,
+    "max_score": 5.781650543212891e-06,
+    "accepted": 3,
+    "max_accepted": 5.781650543212891e-06,
+    "count_change": 0
+  },
+  {
+    "moved": 0,
+    "max_box": 4.217028617858887e-06,
+    "max_score": 6.794929504394531e-06,
+    "accepted": 15,
+    "max_accepted": 6.794929504394531e-06,
+    "count_change": 0
+  },
+  {
+    "moved": 0,
+    "max_box": 1.259148120880127e-05,
+    "max_score": 1.8477439880371094e-06,
+    "accepted": 5,
+    "max_accepted": 1.8477439880371094e-06,
+    "count_change": 0
+  },
+  {
+    "moved": 0,
+    "max_box": 1.722574234008789e-05,
+    "max_score": 4.395842552185059e-06,
+    "accepted": 12,
+    "max_accepted": 4.395842552185059e-06,
+    "count_change": 0
+  },
+  {
+    "moved": 0,
+    "max_box": 2.148747444152832e-05,
+    "max_score": 2.189725637435913e-05,
+    "accepted": 3,
+    "max_accepted": 3.7550926208496094e-06,
+    "count_change": 0
+  },
+  {
+    "moved": 0,
+    "max_box": 5.252659320831299e-06,
+    "max_score": 9.655952453613281e-06,
+    "accepted": 10,
+    "max_accepted": 9.655952453613281e-06,
+    "count_change": 0
+  },
+  {
+    "moved": 0,
+    "max_box": 3.680586814880371e-06,
+    "max_score": 7.152557373046875e-07,
+    "accepted": 4,
+    "max_accepted": 7.152557373046875e-07,
+    "count_change": 0
+  },
+  {
+    "moved": 0,
+    "max_box": 1.3440847396850586e-05,
+    "max_score": 3.3676624298095703e-06,
+    "accepted": 7,
+    "max_accepted": 3.3676624298095703e-06,
+    "count_change": 0
+  },
+  {
+    "moved": 0,
+    "max_box": 2.2232532501220703e-05,
+    "max_score": 3.6954879760742188e-06,
+    "accepted": 4,
+    "max_accepted": 3.6954879760742188e-06,
+    "count_change": 0
+  },
+  {
+    "moved": 0,
+    "max_box": 3.904104232788086e-06,
+    "max_score": 3.159046173095703e-06,
+    "accepted": 2,
+    "max_accepted": 3.159046173095703e-06,
+    "count_change": 0
+  },
+  {
+    "moved": 0,
+    "max_box": 3.725290298461914e-06,
+    "max_score": 2.905726432800293e-07,
+    "accepted": 0,
+    "max_accepted": 0.0,
+    "count_change": 0
+  }
+]

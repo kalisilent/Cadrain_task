@@ -1,0 +1,19 @@
+﻿<!doctype html><meta charset="utf-8"><title>Workplace preview</title>
+<style>body{background:#eef2f6;color:#182739;font:16px Segoe UI;margin:0}header{position:sticky;top:0;padding:16px 3%;background:#13263a;color:white;z-index:1}button{margin-left:12px;background:#eff6ff;color:#143558;border:0;padding:9px 14px;border-radius:6px}main{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:24px}article{background:white;padding:12px;border-radius:9px}svg{width:100%;display:block;margin-top:10px}rect{stroke:#ff3055;stroke-width:2;fill:none}.mask rect{fill:black;stroke:none}.raw rect{display:none}main.large{grid-template-columns:1fr}small{float:right}</style>
+<header>Workplace samples · Ground truth <button onclick="document.body.className='raw'">Original</button><button onclick="document.body.className=''">Boxes</button><button onclick="document.body.className='mask'">Mask preview</button><button onclick="document.querySelector('main').classList.toggle('large')">Resize</button></header><main></main>
+<script>
+const data=COCO_DATA;
+for(const im of data.images){
+ const items=data.annotations.filter(a=>a.image_id===im.id);
+ const el=document.createElement('article');
+ el.innerHTML='<small>'+items.length+' labels</small>'+im.file_name+'<svg viewBox="0 0 '+im.width+' '+im.height+'"><image href="'+im.file_name+'" width="'+im.width+'" height="'+im.height+'"/></svg>';
+ for(const item of items){
+  const rect=document.createElementNS('http://www.w3.org/2000/svg','rect');
+  ['x','y','width','height'].forEach((k,i)=>rect.setAttribute(k,item.bbox[i]));
+  const label=document.createElementNS(rect.namespaceURI,'title');
+  label.textContent=data.categories[item.category_id-1].name;
+  rect.append(label);el.querySelector('svg').append(rect);
+ }
+ document.querySelector('main').append(el)
+}
+</script>
