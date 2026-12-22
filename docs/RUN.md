@@ -5,6 +5,7 @@ Choose the path that fits what you have. Use only fictional samples until your d
 | Available files | What you can do |
 |---|---|
 | Repository alone | Read the README, open the recording locally, run live text rules and verify the recorded metrics |
+| Repository plus Pillow and NumPy | [Mask the included example using recorded OCR and field coordinates](../README.md#mask-a-screenshot-without-downloading-weights) |
 | Repository plus the matching Windows trial ZIP | Run compact CPU inference, native OCR, the field demo, and the manual review window |
 | Above plus the full text environment | Run the larger local model and Presidio |
 

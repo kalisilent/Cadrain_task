@@ -4,7 +4,7 @@ Recall can see the same private detail three ways. A screenshot shows the pixels
 
 **Windows CPU prototype · Supervised use only.** No uploader is included. A masked screen can still leak private information. The real Recall application has not been integrated.
 
-[Read the four-page evaluation (PDF)](docs/Evaluation.pdf) ? [Run the demo](docs/RUN.md) ? [Check the results](docs/RESULTS.md)
+[Read the four-page evaluation (PDF)](docs/Evaluation.pdf) · [Run the demo](docs/RUN.md) · [Check the results](docs/RESULTS.md)
 
 ## Why the field matters
 
@@ -26,7 +26,20 @@ python review.py
 
 No package installation, model download, GPU or login is needed. The script checks 532 PNG files, independently recalculates coverage from both sets of recorded masks, then runs the compact text rules on [a fictional note](samples/traces/sample.txt). It should end with **Checks passed**. This path does not repeat neural inference.
 
-For live screenshot inference, see [Windows setup and tests](docs/RUN.md). The trained weights and wheels are supplied separately in **Recall-Windows-trial.zip**. The compact trial runs offline. The full text profile adds Presidio and GLiNER and requires more memory.
+## Mask a screenshot without downloading weights
+
+This example runs the text rules and paints a real PNG using the supplied fictional [OCR words](samples/traces/ocr.json) and [protected field](samples/traces/masked-field.json). It skips the neural image model. On Windows, extract the project to D: and run these commands in PowerShell at the repository root.
+
+```powershell
+. .\setup.ps1
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install pillow==13.0.0 numpy==2.4.6
+.\.venv\Scripts\python.exe src/redact.py samples/traces/sample.png --compact --model off --ocr samples/traces/ocr.json --ax samples/traces/masked-field.json --frame-id demo-1 --include-text --out outputs/trace-demo
+```
+
+Compare [the input](samples/traces/sample.png) with `outputs/trace-demo/redacted.png`. The passcode should be hidden in the image and replaced in `redacted.json`. Choose a fresh output folder on repeat runs. Use `--include-text` only for local inspection.
+
+For live neural inference, see [Windows setup and tests](docs/RUN.md). The trained weights and wheels are distributed separately in **Recall-Windows-trial.zip**. The compact trial runs offline. The full text profile adds Presidio and GLiNER and requires more memory.
 
 ## What happened on 500 screenshots?
 
