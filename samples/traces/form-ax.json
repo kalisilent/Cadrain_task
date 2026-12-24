@@ -1,0 +1,72 @@
+{
+  "height": 350,
+  "lines": [
+    {
+      "words": [
+        {
+          "box": [
+            338,
+            211,
+            828,
+            243
+          ],
+          "sensitive": false,
+          "text": "sam@example.org",
+          "role": "edit"
+        }
+      ]
+    },
+    {
+      "words": [
+        {
+          "box": [
+            338,
+            273,
+            828,
+            305
+          ],
+          "sensitive": true,
+          "text": "mulberry",
+          "role": "edit"
+        }
+      ]
+    },
+    {
+      "words": [
+        {
+          "box": [
+            338,
+            335,
+            828,
+            367
+          ],
+          "sensitive": true,
+          "text": "",
+          "role": "password"
+        }
+      ]
+    },
+    {
+      "words": [
+        {
+          "box": [
+            338,
+            397,
+            828,
+            429
+          ],
+          "sensitive": false,
+          "text": "Compact",
+          "role": "edit"
+        }
+      ]
+    }
+  ],
+  "width": 820,
+  "frame_id": "form-demo-1",
+  "origin": [
+    58,
+    121
+  ],
+  "pixel_id": "e101c4b3c20b61b1488d08e878c42899d55b6c845f61af638ad67e90e83e21e3"
+}

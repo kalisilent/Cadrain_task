@@ -21,7 +21,7 @@ This command has no external package dependencies. Expect 362/450 complete for f
 
 The Windows trial uses D: for working storage. Use 64-bit Python 3.13 including the Python launcher and Tk, Windows PowerShell, a working English Windows OCR language and a local writable directory on D:. No GPU is needed.
 
-Place the separate **Recall-Windows-trial.zip** beside the repository directory. Keep it zipped. From inside the repository, run
+Place the separate **Recall-Windows-trial.zip** beside the repository directory. Keep it zipped. Use the current Git checkout for the fixes from the [latest recheck](RECHECK.md). The installer takes only the wheels and model from the earlier archive. From inside the repository, run
 
     py -3.13 install_trial.py ..\Recall-Windows-trial.zip
 
@@ -44,7 +44,8 @@ Choose unused directories for text and trace outputs on repeat runs. The field d
 ### Recompute all metrics from saved predictions
 
     & $py tests\replay.py
-    & $py tests\test_recall.py
+    & $py -m unittest discover -s tests -p 'test_*.py'
+    & $py tests\review_smoke.py --compact
 
 The raster scorer verifies both sets of 500 predictions, including paired render checks. It needs NumPy and Pillow. No model is loaded by the replay.
 
@@ -61,7 +62,7 @@ The trial installer already placed the vision weights. The following separate se
     & $py tests\review_smoke.py
     & $py src\run_local.py --demo
 
-Leave --compact off in this environment for the full pipeline. The smaller environment runs 24 of the 49 unit tests and skips the 25 in the Presidio-dependent suite.
+Leave --compact off in this environment for the full pipeline. The smaller environment runs 31 of the 56 unit tests and skips the 25 in the Presidio-dependent suite.
 
 ### Fresh full inference
 

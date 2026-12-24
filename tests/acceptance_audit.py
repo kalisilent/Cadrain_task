@@ -5,7 +5,7 @@ from PIL import Image,ImageDraw,ImageFont,ImageChops
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 from run_local import Engine,ROOT
 from redact import fuse,scaled,flatten
-from detect import replace
+from detect import plain_hits,replace
 from collections import Counter
 
 # Probe plausible private values and controls. Some are exploratory beyond the trained classes.
@@ -74,7 +74,7 @@ def main():
     try:
         for case,label,value in CASES:
             raw=label+': '+value
-            hits=engine.detector.scan(raw)
+            hits=plain_hits(engine.detector,raw)
             covered=set(i for h in hits for i in range(h.start,h.end))
             private_indices={i for i in range(len(label)+2,len(raw)) if raw[i].isalnum()}
             im,ink,box=fixture(label,value)

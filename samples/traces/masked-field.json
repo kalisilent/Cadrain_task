@@ -1,1 +1,22 @@
-{"frame_id": "demo-1", "width": 920, "height": 340, "lines": [{"words": [{"text": "", "role": "password", "box": [60, 152, 144, 189]}]}]}
+{
+  "frame_id": "demo-1",
+  "width": 920,
+  "height": 340,
+  "lines": [
+    {
+      "words": [
+        {
+          "text": "",
+          "role": "password",
+          "box": [
+            60,
+            152,
+            144,
+            189
+          ]
+        }
+      ]
+    }
+  ],
+  "pixel_id": "d80e6518f8f0221283c074026f7f6f758453e122f16b546fdc27e3cc7cb88c98"
+}

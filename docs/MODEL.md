@@ -22,6 +22,8 @@ The exported ONNX input is one 384 × 384 RGB image in NCHW order. The [model de
 
 The [export check](../results/training/best.parity.json) compared matched PyTorch and ONNX predictions on twelve validation inputs at a provisional threshold of 0.30, with no detection-count change. This checks conversion fidelity. It does not measure privacy.
 
+The [runtime threshold check](../results/training/nano3-runtime.parity.json) repeated the comparison with the deployed decoder at 0.75. All 54 proposed rectangles had identical integer coordinates across the 12 validation frames. The comparison runs before OCR fusion and UI filtering.
+
 ## Reproduce the generation workflow
 
 From Windows PowerShell on D: with Python 3.13, Chrome and Node available, try a six-screen smoke run. Use a dedicated generator environment.

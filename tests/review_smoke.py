@@ -24,7 +24,7 @@ def main():
         print(app.name,app.stats['text'],flush=True)
     with tempfile.TemporaryDirectory(dir=ROOT/'tmp') as d:
         save=Path(d)/'out.png'
-        app=Review(root,Engine,lambda im:export(im,save))
+        app=Review(root,lambda:Engine(compact='--compact' in sys.argv),lambda im:export(im,save))
         root.geometry('1120x630+6000+5000')
         root.deiconify()
         try:

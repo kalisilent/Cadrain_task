@@ -7,6 +7,7 @@ from scipy.optimize import linear_sum_assignment
 from scipy.spatial.distance import cdist
 import torch,onnxruntime as ort
 from fit import RFDETRNano,RFDETRSmall,Screens
+from spotcheck import decode
 
 def compare(a,b):
     def features(pred):
@@ -33,7 +34,19 @@ def audit(path):
         for i in range(len(ds)):
             x=ds[i][0][None]
             p=model(x)
-            results.append(compare([p[k].numpy() for k in ['pred_boxes','pred_logits']],sess.run(None,{'images':x.numpy()})))
+            original=[p[k].numpy() for k in ['pred_boxes','pred_logits']]
+            exported=sess.run(None,{'images':x.numpy()})
+            row=compare(original,exported)
+            # Keep the original 0.30 comparison. Also check the actual Nano v3
+            # decoder at 0.75, including integer rounding on the original canvas.
+            if ck['model']=='nano':
+                im=ds.images[i]
+                def masks(outputs):
+                    return sorted(box for box,_ in decode(*outputs,im['width'],im['height'],.75,12))
+                a,b=masks(original),masks(exported)
+                row.update(nano3_count=len(a),nano3_count_change=len(b)-len(a),
+                           nano3_different_pixels=int(a!=b))
+            results.append(row)
     path.with_suffix('.parity.json').write_text(json.dumps(results,indent=2))
     print(path,{k:max(abs(r[k]) for r in results) for k in results[0]},flush=True)
 if __name__=='__main__':

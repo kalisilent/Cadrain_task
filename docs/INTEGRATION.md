@@ -16,13 +16,10 @@ from pathlib import Path
 import json
 from recall import review_capture
 from run_local import Engine, open_frame
-from recall import pixel_id
 
 base = Path("samples/traces")
 image = open_frame(base/"sample.png")
 traces = [json.loads((base/name).read_bytes()) for name in ("ocr.json","masked-field.json")]
-for trace in traces:
-    trace["pixel_id"] = pixel_id(image)
 engine = Engine(compact=True)
 try:
     state = review_capture(engine, image, "demo-1", ocr=traces[0], ax=traces[1])
@@ -31,8 +28,10 @@ finally:
     engine.close()
 ```
 
-Omitting the callback is a dry run. Pass `local_review=show_draft` for a trusted function taking an image and a dictionary of drafts. For plain text use `review_text(engine, text, local_review=show_text)` with a one-argument callback. Omit OCR to run native OCR. The low-level file CLI requires matching frame IDs for external traces but trusts that association. Only the host interface additionally checks pixel digests and crop proportions.
+Omitting the callback is a dry run. Pass `local_review=show_draft` for a trusted function taking an image and a dictionary of drafts. For plain text use `review_text(engine, text, local_review=show_text)` with a one-argument callback. Omit OCR to run native OCR.
+
+The supplied sample traces already have a capture-time pixel digest. The host, file command and evaluation command require a matching frame ID and digest on each external trace. They also check crop proportions and coordinate bounds. Older external traces without a digest need to be captured again. The digest hashes the ASCII header `RGB {width} {height}\n` followed by the original row-major RGB bytes with SHA-256. Use the helper in [redact.py](../src/redact.py) at capture time. Keep digests local.
 
 ## What can still go wrong
 
-A matching digest cannot tell whether the host supplied the correct trace in the first place. Empty secure fields cover a location only. Repeated explicit sensitive values can propagate across streams, but a corrupted copy can escape. Coordinates from another display, anisotropic scaling, scrolling and nested screenshots need real validation. A server should never interpret the presence of output files as permission to ingest them.
+A matching digest cannot tell whether the host supplied the right trace in the first place. For an empty secure control the engine covers the field and checks for copies of words already present in OCR inside that field. It never queries the protected value. Incorrect or missing OCR can leave copies visible. Coordinates from another display, scrolling and nested screenshots need real validation. A server should never interpret the presence of output files as permission to ingest them.

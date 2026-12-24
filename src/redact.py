@@ -1,6 +1,7 @@
 ﻿"""Fuse accessibility nodes, word OCR and independent RF-DETR masks on one frame."""
 import argparse,io,json,math,os,re,subprocess,sys
 from collections import Counter
+from hashlib import sha256
 from pathlib import Path
 from PIL import Image
 from detect import Detector, CompactDetector, FIELDS, Hit, ROOT, RULES, replace
@@ -286,13 +287,55 @@ def validate_frame(streams,frame_id):
     for source in streams.values():
         if source.get('frame_id')!=frame_id: raise ValueError('Frame identifier mismatch')
 
+def pixel_id(image):
+    """Bind a trace to the original composited crop, before any OCR scaling."""
+    if image.mode != 'RGB':
+        raise ValueError('Expected a composited RGB frame')
+    digest = sha256(f'RGB {image.width} {image.height}\n'.encode('ascii'))
+    digest.update(image.tobytes())
+    return digest.hexdigest()
+
+def check_trace(trace, image, digest):
+    if trace.get('pixel_id') != digest:
+        raise ValueError('Trace and pixels differ')
+    w,h = trace['width'],trace['height']
+    if abs(w*image.height - h*image.width) > max(image.size):
+        raise ValueError('Different crop proportions')
+    _,regions,_ = flatten(trace,image.size)
+    if not regions: raise ValueError('Empty trace')
+    ox,oy = trace.get('origin',[0,0])
+    for line in trace['lines']:
+        for word in line['words']:
+            x,y,r,b = word['box']
+            if x<ox or y<oy or r>ox+w or b>oy+h:
+                raise ValueError('Host must clip nodes to the captured area')
+
+def protected_ocr_values(source,text,regions,controls):
+    """Look only at existing OCR words. Never read a password control's value."""
+    for control in controls:
+        left,top,right,bottom=control
+        cursor=0
+        for line in source['lines']:
+            group=regions[cursor:cursor+len(line['words'])]
+            cursor+=len(group)
+            inside=[text[a:b] for a,b,(x,y,r,d) in group
+                    if left <= (x+r)/2 < right and top <= (y+d)/2 < bottom]
+            value=' '.join(inside).strip()
+            if value and any(c.isalnum() for c in value):
+                yield value
+
 def fuse(image,streams,detector,vision=None,frame_id=None,*,painted=None,strict=False):
     if not streams: raise ValueError('Missing text sources')
     validate_frame(streams,frame_id)
+    bound=[s for s in streams.values() if 'pixel_id' in s]
+    if bound:
+        digest=pixel_id(image)
+        for source in bound: check_trace(source,image,digest)
     prepared={}
     evidence=Counter()
     masks=set()
     private_values=set()
+    empty_controls=set()
     for key,source in streams.items():
         if key not in ('ocr','ax'): raise ValueError('Unknown input type')
         text,regions,forced=flatten(source,image.size)
@@ -330,12 +373,15 @@ def fuse(image,streams,detector,vision=None,frame_id=None,*,painted=None,strict=
             masks.add(rect)
             value=text[hit.start:hit.end].strip()
             if value: private_values.add(value)
+            elif key=='ax': empty_controls.add(rect)
         for hit in hits:
             evidence[hit.source]+=1
             masks.update(rect for a,b,rect in regions if a<hit.end and hit.start<b)
         prepared[key]=(text,regions,hits)
     # Copy a host's explicit sensitivity decision across disjoint nodes and streams.
-    # Empty password controls carry a location only. Never query their value.
+    if empty_controls and 'ocr' in prepared:
+        text,regions,_=prepared['ocr']
+        private_values.update(protected_ocr_values(streams['ocr'],text,regions,empty_controls))
     for value in private_values:
         pattern=re.compile(r'[ \t\n]+'.join(map(re.escape,value.split())),re.I)
         for text,regions,hits in prepared.values():
@@ -451,6 +497,9 @@ def main():
             if (streams['ocr']['width'],streams['ocr']['height'])!=ocr_image.size: raise ValueError('OCR dimensions changed')
     if args.ax: streams['ax']=json.loads(args.ax.read_bytes())
     validate_frame(streams,args.frame_id)
+    external=[streams[key] for key in ('ocr','ax') if getattr(args,key)]
+    if any('pixel_id' not in source for source in external):
+        p.error('External traces require pixel_id from the original capture')
     model=args.model
     vision=load_vision(model)
     detector=CompactDetector() if args.compact else Detector(not args.no_ner)

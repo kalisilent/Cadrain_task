@@ -1,8 +1,7 @@
 ﻿"""Produce a local JSONL of mask geometry and timings. No text or screenshots exported."""
 import argparse,json,os,time,hashlib
 from pathlib import Path
-from PIL import Image
-from redact import Detector,native_ocr,fuse,load_vision
+from redact import Detector,native_ocr,fuse,load_vision,open_frame
 from ocr_worker import scaled,WindowsOCR
 from detect import CompactDetector
 import atexit
@@ -13,10 +12,7 @@ def local(base,name):
     return path
 
 def predict(item,base,detector,vision,traces,reader=native_ocr,strict=False):
-    with Image.open(local(base,item['file_name'])) as raw:
-        if raw.format!='PNG' or raw.getexif().get(274,1)!=1 or getattr(raw,'is_animated',False):
-            raise ValueError('Expected a single upright PNG')
-        image=raw.convert('RGB')
+    image=open_frame(local(base,item['file_name']))
     if image.size!=(item['width'],item['height']): raise ValueError('Bad image size')
     streams={}
     frame=None
@@ -25,7 +21,9 @@ def predict(item,base,detector,vision,traces,reader=native_ocr,strict=False):
         frame=str(item['id'])
         for key in ('ocr','ax'):
             path=local(traces,frame+'.'+key+'.json')
-            if path.exists(): streams[key]=json.loads(path.read_bytes())
+            if path.exists():
+                streams[key]=json.loads(path.read_bytes())
+                if 'pixel_id' not in streams[key]: raise ValueError('External trace missing pixel_id')
     if 'ocr' not in streams:
         ocr_image=scaled(image)
         trace=reader(ocr_image)

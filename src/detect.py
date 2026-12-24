@@ -49,6 +49,42 @@ FIELDS = {'password','securetextfield','secret','email','phone','address','accou
           'dateofbirth','birthdate','repository','accesskey','passwordfield','axsecuretextfield','privatechannel'}
 
 TOKEN=re.compile(r'(?<![\w.-])[a-zA-Z0-9_+.-]{12,256}(?![\w.-])')
+INVISIBLE = frozenset('\u00ad\u200b\u2060\ufeff')
+SECRET_LINE = re.compile(
+    r'(?im)(?<!\w)(?:[a-z0-9]+[_.-]){0,8}(?:password|passwd|passcode|otp|pin|authorization|bearer|'
+    r'(?:api|private|access)[ _-]?key|(?:client[ _-]?)?secret|'
+    r'(?:(?:access|api|auth|refresh|session)[ _-]?)?token)'
+    r"""["']?[ \t]*[:=][ \t]*(?:\r?\n[ \t]*)?(?P<value>\S[^\r\n]*)""")
+
+def credential_hits(text):
+    hits = []
+    values = set()
+    for match in SECRET_LINE.finditer(text):
+        start,end = match.span('value')
+        hits.append(Hit(start,end,'PRIVATE','credential'))
+        value = re.sub(r'(?i)^bearer[ \t]+', '', match['value']).strip().strip('"\'').strip()
+        if len(value) >= 4:
+            values.add(value)
+    for value in values:
+        for match in re.finditer(re.escape(value), text, re.I):
+            hits.append(Hit(*match.span(),'PRIVATE','credential_copy'))
+    return hits
+
+def scan_visible(scan, text):
+    """Keep original hits and map hits across invisible breaks back to input offsets."""
+    if not isinstance(text,str): raise TypeError('Expected plain text')
+    hits=scan(text)
+    if INVISIBLE.isdisjoint(text): return hits
+    positions=[i for i,c in enumerate(text) if c not in INVISIBLE]
+    clean=''.join(text[i] for i in positions)
+    if clean:
+        for h in scan(clean):
+            hits.append(Hit(positions[h.start],positions[h.end-1]+1,h.kind,h.source))
+    return sorted(set(hits))
+
+def plain_hits(detector, text):
+    """Plain text preserves line order. OCR must use spatial associations instead."""
+    return union(detector.scan(text) + scan_visible(credential_hits, text))
 
 def token_candidates(text):
     # Grouped credentials often contain non-ASCII OCR substitutions. Even spacing
@@ -120,6 +156,9 @@ class CompactDetector:
         self.model=None
 
     def scan(self,text):
+        return scan_visible(self._detect,text)
+
+    def _detect(self,text):
         hits=self._scan(text)
         for m in self.card.finditer(text):
             digits=[int(c) for c in reversed(m[0]) if c.isdecimal()]
@@ -140,7 +179,7 @@ class CompactDetector:
         return hits
 
     def redact(self,text):
-        return replace(text,self.scan(text))
+        return replace(text,plain_hits(self,text))
 
 class Detector(CompactDetector):
     def __init__(self, ner=True, model_dir=ROOT/'models/gliner'):
@@ -158,7 +197,7 @@ class Detector(CompactDetector):
             self.model=GLiNER.from_pretrained(str(model_dir),local_files_only=True)
             self.model.eval()
 
-    def scan(self,text):
+    def _detect(self,text):
         hits=self._scan(text)
         for recognizer in self.recognizers:
             for result in recognizer.analyze(text,entities=recognizer.supported_entities):

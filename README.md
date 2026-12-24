@@ -16,6 +16,8 @@ In this fictional example, **mulberry** is a customer reference. OCR reads it co
 
 The Windows test reads the bounds and protected state of its own offscreen controls. The customer-reference rule is supplied by the demo app. The [original form](docs/images/form.png) and [recorded walkthrough](release/Recall-call.html) contain fictional content. Download the HTML and open it locally to view the recording.
 
+The [phase-by-phase recheck](docs/RECHECK.md) covers the training data, model export, privacy fixes and remaining risks. The [portable regression tests](tests/test_privacy.py) recreate both images above from saved inputs.
+
 ## Check the project in two minutes
 
 Download the repository ZIP and extract it, or clone it. In that folder, run the following with Python 3.13. On Windows, use `py -3.13` in place of `python` if needed.
@@ -33,11 +35,22 @@ This example runs the text rules and paints a real PNG using the supplied fictio
 ```powershell
 . .\setup.ps1
 py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install pillow==13.0.0 numpy==2.4.6
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: "pillow>=11,<14" "numpy>=2.1,<3"
 .\.venv\Scripts\python.exe src/redact.py samples/traces/sample.png --compact --model off --ocr samples/traces/ocr.json --ax samples/traces/masked-field.json --frame-id demo-1 --include-text --out outputs/trace-demo
 ```
 
 Compare [the input](samples/traces/sample.png) with `outputs/trace-demo/redacted.png`. The passcode should be hidden in the image and replaced in `redacted.json`. Choose a fresh output folder on repeat runs. Use `--include-text` only for local inspection.
+
+### Reproduce the customer reference example
+
+With the same environment, run the following two commands. They use the same fictional form and saved Windows OCR. Only the second run adds the accessibility trace and the app's field rule. These commands need neither native OCR nor weights.
+
+```powershell
+.\.venv\Scripts\python.exe src/redact.py docs/images/form.png --compact --model off --ocr samples/traces/form-ocr.json --frame-id form-demo-1 --include-text --out outputs/form-ocr
+.\.venv\Scripts\python.exe src/redact.py docs/images/form.png --compact --model off --ocr samples/traces/form-ocr.json --ax samples/traces/form-ax.json --frame-id form-demo-1 --include-text --out outputs/form-combined
+```
+
+Compare the two folders. In the second PNG and JSON, the customer reference should disappear while the display mode stays readable. This reproduces the illustrated result on one example. The [live field test](src/fields_demo.py) also runs the image model and collects fresh Windows control data.
 
 For live neural inference, see [Windows setup and tests](docs/RUN.md). The trained weights and wheels are distributed separately in **Recall-Windows-trial.zip**. The compact trial runs offline. The full text profile adds Presidio and GLiNER and requires more memory.
 

@@ -1,7 +1,7 @@
 ﻿"""An in-memory integration boundary. The only return value is a content-free decision."""
 from dataclasses import dataclass
-from hashlib import sha256
-from redact import fuse, native_ocr, scaled, validate_frame, flatten
+from detect import plain_hits, replace
+from redact import fuse, native_ocr, scaled, validate_frame, check_trace, pixel_id
 
 
 @dataclass(frozen=True)
@@ -13,32 +13,6 @@ class Decision:
     def upload_allowed(self):
         # Even a nonempty set of masks may miss private data.
         return False
-
-
-def pixel_id(image):
-    """Compute at capture time, on the original RGB crop, before OCR scaling."""
-    if image.mode != 'RGB':
-        raise ValueError('Expected a composited RGB frame')
-    digest = sha256(f'RGB {image.width} {image.height}\n'.encode('ascii'))
-    digest.update(image.tobytes())
-    return digest.hexdigest()
-
-
-def check_trace(trace, image, digest):
-    if trace.get('pixel_id') != digest:
-        raise ValueError('Trace and pixels differ')
-    w,h = trace['width'],trace['height']
-    # Allow rounding to a whole pixel for a uniformly scaled crop.
-    if abs(w*image.height - h*image.width) > max(image.size):
-        raise ValueError('Different crop proportions')
-    _,regions,_ = flatten(trace,image.size)
-    if not regions: raise ValueError('Empty trace')
-    ox,oy = trace.get('origin',[0,0])
-    for line in trace['lines']:
-        for word in line['words']:
-            x,y,r,b = word['box']
-            if x<ox or y<oy or r>ox+w or b>oy+h:
-                raise ValueError('Host must clip nodes to the captured area')
 
 
 def review_capture(engine,image,frame_id,*,ax=None,ocr=None,local_review=None,strict=False):
@@ -79,8 +53,7 @@ def review_capture(engine,image,frame_id,*,ax=None,ocr=None,local_review=None,st
 
 def review_text(engine,text,*,local_review=None):
     try:
-        hits=engine.detector.scan(text)
-        from detect import replace
+        hits=plain_hits(engine.detector,text)
         draft=replace(text,hits)
     except Exception:
         return Decision('processing_failed')

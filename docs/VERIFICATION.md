@@ -2,6 +2,8 @@
 
 **Scope.** Local Windows x64 CPU evaluation using Python 3.13 and fictional inputs. This review covers the demo and evaluation paths. It does not establish production safety, commercial clearance or Mac compatibility.
 
+For the subsequent round of testing, see the [24 December recheck](RECHECK.md). The counts below describe the earlier build.
+
 ## Acceptance checks
 
 | Check | Result |

@@ -3,7 +3,7 @@ import argparse,hashlib,json,math,os
 from collections import defaultdict
 from pathlib import Path
 import numpy as np
-from PIL import Image
+from redact import open_frame
 from evaluate import local
 
 def truth_rect(box,w,h):
@@ -133,9 +133,9 @@ def score(base,out,refs=None):
             else:
                 changed=None
                 if refs and item.get('reference',False):
-                    with Image.open(local(base,item['file_name'])) as a, Image.open(local(refs,'reference-'+item['file_name'])) as b:
+                    with open_frame(local(base,item['file_name'])) as a, open_frame(local(refs,'reference-'+item['file_name'])) as b:
                         if a.size!=b.size: raise ValueError('Reference dimensions differ')
-                        changed=np.any(np.asarray(a.convert('RGB'))!=np.asarray(b.convert('RGB')),axis=2)
+                        changed=np.any(np.asarray(a)!=np.asarray(b),axis=2)
                 row.update(measure(rects,pred['boxes'],w,h,changed))
                 row.update(ms=pred['ms'],input_ms=pred['input_ms'])
             rows.append(row)
