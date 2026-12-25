@@ -6,8 +6,10 @@ Choose the path that fits what you have. Use only fictional samples until your d
 |---|---|
 | Repository alone | Read the README, open the recording locally, run live text rules and verify the recorded metrics |
 | Repository plus Pillow and NumPy | [Mask the included example using recorded OCR and field coordinates](../README.md#mask-a-screenshot-without-downloading-weights) |
-| Repository plus the matching Windows trial ZIP | Run compact CPU inference, native OCR, the field demo, and the manual review window |
+| Windows demo ZIP (includes code and detector) | Run compact CPU inference, native OCR, the field demo, and the manual review window |
 | Above plus the full text environment | Run the larger local model and Presidio |
+
+[Download the live Windows demo](https://github.com/kalisilent/Cadrain_task/releases/download/v0.1.0/Recall-Windows-demo.zip) or [jump to installation](#2-install-and-run-the-compact-trial).
 
 ## 1. Check the repository alone
 
@@ -21,16 +23,31 @@ This command has no external package dependencies. Expect 362/450 complete for f
 
 The Windows trial uses D: for working storage. Use 64-bit Python 3.13 including the Python launcher and Tk, Windows PowerShell, a working English Windows OCR language and a local writable directory on D:. No GPU is needed.
 
-Place the separate **Recall-Windows-trial.zip** beside the repository directory. Keep it zipped. Use the current Git checkout for the fixes from the [latest recheck](RECHECK.md). The installer takes only the wheels and model from the earlier archive. From inside the repository, run
+Download [Recall-Windows-demo.zip](https://github.com/kalisilent/Cadrain_task/releases/download/v0.1.0/Recall-Windows-demo.zip) and extract it to `D:\`. The archive contains a folder named `Recall-Windows`. Use this folder even if you already cloned the repository. The GitHub source archives omit the model. Choose a fresh location to avoid overwriting previous work.
 
-    py -3.13 install_trial.py ..\Recall-Windows-trial.zip
+Open PowerShell. For the first run, allow internet access to PyPI for the six packages. The installer verifies the ONNX file, creates a local Python environment, checks downloaded packages against pinned hashes, runs ten tests and processes a fictional mail image.
 
-The installer checks the archive digest, creates .compact, installs six wheels offline, verifies the ONNX checkpoint, runs ten tests and processes the sample mail image. Use the original archive. Repacking it changes the digest. When the installation succeeds, try
+    Set-Location 'D:\Recall-Windows'
+    py -3.13 install_trial.py
+
+Wait for **Compact trial installed**. Check the PNG in `outputs`. From the same folder, open the review window with the following commands. You can repeat them offline.
 
     $py = '.\.compact\Scripts\python.exe'
     & $py src\run_local.py --compact --demo
 
 Start on Mail and hold the original button. Select Table and drag over the first team room. Undo and redraw a mask, then save the reviewed copy. The worker can take a few seconds to start. Changes affect only the exported PNG.
+
+### Installation help
+
+- **Missing model**. Check for `models\kaggle-nano-v3\nano\best.onnx` in your extracted folder. Use the **Recall-Windows-demo.zip** release asset.
+- **Python or Tk missing**. Check `py -3.13 -m tkinter`. A small test window should open. Use standard 64-bit Python 3.13 with the launcher and Tcl/Tk.
+- **Download or hash error**. Check PyPI connectivity and use a fresh copy of the release. Keep hash verification enabled.
+- **OCR fails**. Check that Windows has English optical character recognition installed. Run setup again after correcting the language configuration.
+- **No D: drive or different platform**. Use the [repository check](#1-check-the-repository-alone) and the recorded walkthrough.
+
+### Earlier offline kit
+
+If you already have the original **Recall-Windows-trial.zip**, keep it zipped beside a fresh repository folder. From that folder run `py -3.13 install_trial.py ..\Recall-Windows-trial.zip`. This path checks the original archive and uses its model and six local packages without network access. Use the same launch commands above.
 
 ### Other entry points
 
@@ -51,7 +68,7 @@ The raster scorer verifies both sets of 500 predictions, including paired render
 
 ## 3. Optional full environment
 
-The trial installer already placed the vision weights. The following separate setup requires internet for Python packages and the pinned language model. It uses the development machine's Windows package snapshot. A clean installation of the package snapshot was tested on the same PC. Another machine still needs compatible wheels, Python and the available package index.
+The compact demo folder already contains the vision weights. The following separate setup requires internet for Python packages and the pinned language model. It uses the development machine's Windows package snapshot. A clean installation of the package snapshot was tested on the same PC. Another machine still needs compatible wheels, Python and the available package index.
 
     . .\setup.ps1
     py -3.13 -m venv .redact

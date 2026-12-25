@@ -6,6 +6,25 @@ Recall can see the same private detail three ways. A screenshot shows the pixels
 
 [Read the four-page evaluation (PDF)](docs/Evaluation.pdf) · [Run the demo](docs/RUN.md) · [Check the results](docs/RESULTS.md)
 
+## Run the live Windows demo
+
+**[Download the Windows demo ZIP with the trained model](https://github.com/kalisilent/Cadrain_task/releases/download/v0.1.0/Recall-Windows-demo.zip)** · [Setup and troubleshooting](docs/RUN.md)
+
+Use Windows x64 with 64-bit Python 3.13 (including the Python launcher and Tk), English Windows OCR and a writable D: drive. Setup needs internet once for six Python packages. The compact demo then runs locally on CPU.
+
+1. Extract **Recall-Windows-demo.zip** to `D:\` so you have `D:\Recall-Windows\install_trial.py`. GitHub's source ZIP omits the trained model.
+2. Open PowerShell and run these commands. If setup fails, stop and check the [run guide](docs/RUN.md).
+
+```powershell
+Set-Location 'D:\Recall-Windows'
+py -3.13 install_trial.py
+.\.compact\Scripts\python.exe src\run_local.py --compact --demo
+```
+
+Setup checks the model, runs tests and saves a redacted sample in `outputs`. On later visits skip the installation line. In the window, open **Mail** and hold the original button to compare. Try **Table**, drag over the missed team room, then undo and redraw the mask before saving.
+
+Only have the source code? [Check the project in two minutes](#check-the-project-in-two-minutes) or [mask a screenshot without the model](#mask-a-screenshot-without-downloading-weights).
+
 ## Why the field matters
 
 In this fictional example, **mulberry** is a customer reference. OCR reads it correctly, but the text and image detectors alone leave it visible. When the host marks the field private, the same run covers its box and removes the value from both text streams.
@@ -52,7 +71,7 @@ With the same environment, run the following two commands. They use the same fic
 
 Compare the two folders. In the second PNG and JSON, the customer reference should disappear while the display mode stays readable. This reproduces the illustrated result on one example. The [live field test](src/fields_demo.py) also runs the image model and collects fresh Windows control data.
 
-For live neural inference, see [Windows setup and tests](docs/RUN.md). The trained weights and wheels are distributed separately in **Recall-Windows-trial.zip**. The compact trial runs offline. The full text profile adds Presidio and GLiNER and requires more memory.
+For live neural inference, use the [Windows demo](#run-the-live-windows-demo). The full text profile adds Presidio and GLiNER and requires more memory.
 
 ## What happened on 500 screenshots?
 

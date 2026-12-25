@@ -1,0 +1,7 @@
+best.onnx is a modified Roboflow RF-DETR Nano object detector.
+Upstream copyright 2025 Roboflow, Inc. Licensed under Apache 2.0.
+See RF-DETR-LICENSE.txt and https://roboflow.com/model-licenses/rf-detr
+
+This project replaced the detection head with 12 classes, fine-tuned the
+model for eight epochs on 3,000 fictional screenshots and exported it to
+ONNX for local inference. See docs/MODEL.md for the training details.
