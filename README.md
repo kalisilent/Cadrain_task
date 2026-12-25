@@ -6,6 +6,18 @@ Recall can see the same private detail three ways. A screenshot shows the pixels
 
 [Read the four-page evaluation (PDF)](docs/Evaluation.pdf) · [Run the demo](docs/RUN.md) · [Check the results](docs/RESULTS.md)
 
+## Outlook before and after
+
+The same name appears in the inbox, the open message and the signature. The **full model** covered all three locations and the visible part of the account address. Select either image to inspect it at full size.
+
+| [Before &middot; Original screenshot](docs/images/outlook-before.png) | [After &middot; Automatic draft](docs/images/outlook-full.png) |
+|:---:|:---:|
+| [![Outlook inbox and open message before redaction](docs/images/outlook-before.png)](docs/images/outlook-before.png) | [![Full model output with black masks over the account, names and signature](docs/images/outlook-full.png)](docs/images/outlook-full.png) |
+
+**What still needs review?** The green avatar still shows the sender's initials. The model also hid part of the toolbar and the greeting unnecessarily.
+
+This was one screenshot processed locally on Windows, outside the 500-screen benchmark. The [full profile](docs/RUN.md#3-optional-full-environment) applied 45 masks in 2.31 seconds after setup. The output has no manual corrections. The compact demo missed the name in the inbox and the signature on this example.
+
 ## Run the live Windows demo
 
 **[Download the Windows demo ZIP with the trained model](https://github.com/kalisilent/Cadrain_task/releases/download/v0.1.0/Recall-Windows-demo.zip)** · [Setup and troubleshooting](docs/RUN.md)
